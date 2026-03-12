@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+
+:root {
+  /* Terminal color palette — Bloomberg-inspired dark */
+  --bg: 220 14% 6%;
+  --surface: 220 13% 10%;
+  --surface-2: 220 12% 14%;
+  --border: 220 10% 20%;
+  --text: 210 20% 88%;
+  --text-dim: 220 10% 52%;
+  --text-muted: 220 10% 35%;
+
+  /* Accent colors */
+  --green: 142 70% 45%;
+  --red: 0 72% 55%;
+  --amber: 38 92% 50%;
+  --blue: 210 90% 60%;
+  --teal: 180 70% 45%;
+
+  /* Component tokens */
+  --card-bg: 220 13% 10%;
+  --header-bg: 220 14% 7%;
+  --tab-active: 210 90% 60%;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  background: hsl(var(--bg));
+  color: hsl(var(--text));
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Monospace for numbers/data */
+.mono {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--text-dim)); }
+
+/* Color utilities */
+.text-green { color: hsl(var(--green)); }
+.text-red { color: hsl(var(--red)); }
+.text-amber { color: hsl(var(--amber)); }
+.text-blue { color: hsl(var(--blue)); }
+.text-teal { color: hsl(var(--teal)); }
+.text-dim { color: hsl(var(--text-dim)); }
+.text-muted { color: hsl(var(--text-muted)); }
+
+/* Badge colors */
+.badge-high { background: hsl(0 72% 55% / 0.15); color: hsl(var(--red)); border: 1px solid hsl(0 72% 55% / 0.3); }
+.badge-medium { background: hsl(38 92% 50% / 0.15); color: hsl(var(--amber)); border: 1px solid hsl(38 92% 50% / 0.3); }
+.badge-low { background: hsl(142 70% 45% / 0.15); color: hsl(var(--green)); border: 1px solid hsl(142 70% 45% / 0.3); }
+
+/* Animations */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.pulse-dot { animation: pulse-dot 1.5s ease-in-out infinite; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fade-in 0.3s ease-out forwards; }
+
+/* Ticker bar */
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track { animation: scroll-left 40s linear infinite; }
+.ticker-track:hover { animation-play-state: paused; }
