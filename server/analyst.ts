@@ -91,7 +91,7 @@ Responde APENAS em JSON válido com esta estrutura exata:
 }`;
 
   const message = await client.messages.create({
-    model: "claude_sonnet_4_6",
+    model: "claude-sonnet-4-5",
     max_tokens: 2000,
     messages: [{ role: "user", content: prompt }],
   });
